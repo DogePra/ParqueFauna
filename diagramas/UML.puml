@@ -1,0 +1,220 @@
+@startuml
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam classAttributeFontSize 10
+skinparam nodesep 12
+skinparam ranksep 25
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+
+package "contratos" {
+  interface Volador
+  interface Nadador
+  interface Caminante
+  interface Trepador
+  interface Corredor
+  interface Buceador
+}
+
+package "modelo" {
+  abstract class Animal {
+    - id : int
+    - nombre : String
+    - edad : int
+    - peso : double
+    - energia : int
+    - habitat : String
+    - cantidadAlimentos : int
+    + mostrarInformacion() : void
+    + descansar() : void
+    + descansar(minutos : int) : void
+    + alimentar() : void
+    + alimentar(cantidad : int) : void
+    + {abstract} emitirSonido() : void
+    + {abstract} obtenerTipoAnimal() : String
+    + {abstract} copia() : Animal
+  }
+
+  abstract class Mamifero {
+    - tipoPelaje : String
+  }
+
+  abstract class Ave {
+    - envergaduraAlas : double
+  }
+
+  abstract class Reptil {
+    - temperaturaCorporal : double
+  }
+
+  abstract class Pez {
+    - tipoAgua : String
+  }
+
+  abstract class Invertebrado {
+    - numeroTentaculos : int
+  }
+
+  class Pato
+  class Aguila
+  class Pinguino
+  class TortugaTerrestre
+  class Delfin
+  class Ganso
+  class Cisne
+  class Foca
+  class Elefante
+  class Murcielago
+  class Avestruz
+  class Tiburon
+  class Cocodrilo
+  class Hipopotamo
+  class Flamenco
+  class Perro
+  class Orca
+  class Pelicano
+  class Caballo
+  class Loro
+  class Iguana
+  class Mono
+  class Jaguar
+  class Guepardo
+  class Koala
+  class Nutria
+  class Pulpo
+}
+
+package "servicios" {
+  class ParqueFauna {
+    - animales : ArrayList~Animal~
+    - animalesPorId : HashMap~Integer,Animal~
+    - voladores : ArrayList~Volador~
+    - nadadores : ArrayList~Nadador~
+    - caminantes : ArrayList~Caminante~
+    - trepadores : ArrayList~Trepador~
+    - corredores : ArrayList~Corredor~
+    - buceadores : ArrayList~Buceador~
+    + registrar(animal : Animal) : boolean
+    + eliminar(id : int) : boolean
+    + buscarPorId(id : int) : Animal
+    + buscarPorNombre(nombre : String) : ArrayList~Animal~
+    + mostrarEstadisticas() : void
+  }
+}
+
+package "app" {
+  class Main
+}
+
+Main --> ParqueFauna : usa
+ParqueFauna o-- Animal : contiene
+
+Animal <|-- Mamifero
+Animal <|-- Ave
+Animal <|-- Reptil
+Animal <|-- Pez
+Animal <|-- Invertebrado
+
+Mamifero <|-- Delfin
+Mamifero <|-- Foca
+Mamifero <|-- Elefante
+Mamifero <|-- Murcielago
+Mamifero <|-- Hipopotamo
+Mamifero <|-- Perro
+Mamifero <|-- Orca
+Mamifero <|-- Caballo
+Mamifero <|-- Mono
+Mamifero <|-- Jaguar
+Mamifero <|-- Guepardo
+Mamifero <|-- Koala
+Mamifero <|-- Nutria
+
+Ave <|-- Pato
+Ave <|-- Aguila
+Ave <|-- Pinguino
+Ave <|-- Ganso
+Ave <|-- Cisne
+Ave <|-- Avestruz
+Ave <|-- Flamenco
+Ave <|-- Pelicano
+Ave <|-- Loro
+
+Reptil <|-- TortugaTerrestre
+Reptil <|-- Cocodrilo
+Reptil <|-- Iguana
+
+Pez <|-- Tiburon
+Invertebrado <|-- Pulpo
+
+Volador <|.. Pato
+Volador <|.. Aguila
+Volador <|.. Ganso
+Volador <|.. Cisne
+Volador <|.. Murcielago
+Volador <|.. Flamenco
+Volador <|.. Pelicano
+Volador <|.. Loro
+
+Nadador <|.. Pato
+Nadador <|.. Pinguino
+Nadador <|.. Delfin
+Nadador <|.. Ganso
+Nadador <|.. Cisne
+Nadador <|.. Foca
+Nadador <|.. Elefante
+Nadador <|.. Tiburon
+Nadador <|.. Cocodrilo
+Nadador <|.. Hipopotamo
+Nadador <|.. Orca
+Nadador <|.. Pelicano
+Nadador <|.. Jaguar
+Nadador <|.. Nutria
+Nadador <|.. Pulpo
+
+Caminante <|.. Pato
+Caminante <|.. Aguila
+Caminante <|.. Pinguino
+Caminante <|.. TortugaTerrestre
+Caminante <|.. Ganso
+Caminante <|.. Cisne
+Caminante <|.. Elefante
+Caminante <|.. Avestruz
+Caminante <|.. Cocodrilo
+Caminante <|.. Hipopotamo
+Caminante <|.. Flamenco
+Caminante <|.. Perro
+Caminante <|.. Pelicano
+Caminante <|.. Caballo
+Caminante <|.. Loro
+Caminante <|.. Iguana
+Caminante <|.. Mono
+Caminante <|.. Jaguar
+Caminante <|.. Guepardo
+Caminante <|.. Koala
+Caminante <|.. Nutria
+
+Trepador <|.. Murcielago
+Trepador <|.. Loro
+Trepador <|.. Iguana
+Trepador <|.. Mono
+Trepador <|.. Jaguar
+Trepador <|.. Guepardo
+Trepador <|.. Koala
+
+Corredor <|.. Avestruz
+Corredor <|.. Perro
+Corredor <|.. Caballo
+Corredor <|.. Mono
+Corredor <|.. Jaguar
+Corredor <|.. Guepardo
+
+Buceador <|.. Delfin
+Buceador <|.. Foca
+Buceador <|.. Tiburon
+Buceador <|.. Orca
+Buceador <|.. Nutria
+Buceador <|.. Pulpo
+
+@enduml
