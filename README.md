@@ -1,5 +1,9 @@
 # ParqueFauna
 
+**Integrantes:**
+- Mateo Andramunio
+- Alejandro Freire
+
 ParqueFauna es un proyecto de Programación Orientada a Objetos hecho en Java. Simula un parque con animales de distintos tipos: se pueden registrar, buscar, modificar, eliminar, alimentar, poner a descansar, duplicar y hacer que realicen actividades como volar, nadar, caminar, trepar, correr o bucear. También muestra estadísticas del parque.
 
 El proyecto tiene 27 clases concretas de animales, 5 clases abstractas intermedias (Mamifero, Ave, Reptil, Pez e Invertebrado), la clase abstracta Animal, 6 interfaces de capacidades y la clase de servicio ParqueFauna.
